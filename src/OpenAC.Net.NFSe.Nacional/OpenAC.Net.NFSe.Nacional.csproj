@@ -1,36 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net462;net48;netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>
-        <LangVersion>latest</LangVersion>
+        <TargetFrameworks>net462;net48;netstandard2.0;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
         <AssemblyName>OpenAC.Net.NFSe.Nacional</AssemblyName>
         <RootNamespace>OpenAC.Net.NFSe.Nacional</RootNamespace>
-        <SignAssembly>true</SignAssembly>
         <AssemblyOriginatorKeyFile>OpenAC.snk</AssemblyOriginatorKeyFile>
-        <Copyright>Copyright © Projeto OpenAC .Net 2014 - 2026</Copyright>
-        <Company>OpenAC .Net - Automação Comercial em .Net</Company>
-        <Authors>Projeto OpenAC .Net</Authors>
-        <PackageProjectUrl>https://openac.net.br/</PackageProjectUrl>
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-        <GenerateDocumentationFile>true</GenerateDocumentationFile>
-        <PackageIcon>nuget.png</PackageIcon>
-        <RepositoryUrl>https://github.com/OpenAC-Net/OpenAC.Net.NFSe.Nacional</RepositoryUrl>
-        <RepositoryType>git</RepositoryType>
         <PackageTags>OpenAC.Net NFSe Nacional OpenNFSe</PackageTags>
-        <PackageLicenseFile>LICENSE</PackageLicenseFile>
-        <PackageReadmeFile>README.md</PackageReadmeFile>
         <NeutralLanguage>pt-BR</NeutralLanguage>
-        <AssemblyVersion>1.5.0.3</AssemblyVersion>
-        <FileVersion>1.5.0.3</FileVersion>
-        <Version>1.5.0.3</Version>
-        <PublishRepositoryUrl>true</PublishRepositoryUrl>
-        <EmbedUntrackedSources>true</EmbedUntrackedSources>
-        <DebugType>embedded</DebugType>
-        <IncludeSymbols>true</IncludeSymbols>
-        <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
-        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
         <PackageId>OpenAC.Net.NFSe.Nacional</PackageId>
-        <Nullable>enable</Nullable>
         <NoWarn>$(NoWarn);SYSLIB0014;CS0108</NoWarn>
         <Description>Biblioteca para emissão e trasmissão de NFSe (Nota Fiscal de Serviço Eletrônica) Padrão Nacional.</Description>
     </PropertyGroup>
@@ -38,8 +15,8 @@
     <ItemGroup Condition="'$(TargetFramework)' == 'net462'">
         <Reference Include="System.Security" />
         <PackageReference Include="System.Net.Http" Version="4.3.4" />
-        <PackageReference Include="System.ServiceModel.Http" Version="10.0.652802" />
-        <PackageReference Include="System.ServiceModel.Primitives" Version="10.0.652802" />
+        <PackageReference Include="System.ServiceModel.Http" Version="10.1.0" />
+        <PackageReference Include="System.ServiceModel.Primitives" Version="10.1.0" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(TargetFramework)' == 'net470'">
@@ -50,24 +27,23 @@
     <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
         <Reference Include="System.Security" />
         <PackageReference Include="System.Net.Http" Version="4.3.4" />
-        <PackageReference Include="System.ServiceModel.Http" Version="10.0.652802" />
-        <PackageReference Include="System.ServiceModel.Primitives" Version="10.0.652802" />
+        <PackageReference Include="System.ServiceModel.Http" Version="10.1.0" />
+        <PackageReference Include="System.ServiceModel.Primitives" Version="10.1.0" />
     </ItemGroup>
     
     <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
         <PackageReference Include="System.Net.Http" Version="4.3.4" />
-        <PackageReference Include="System.ServiceModel.Http" Version="10.0.652802" />
-        <PackageReference Include="System.ServiceModel.Primitives" Version="10.0.652802" />
+        <PackageReference Include="System.ServiceModel.Http" Version="10.1.0" />
+        <PackageReference Include="System.ServiceModel.Primitives" Version="10.1.0" />
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.400">
-            <PrivateAssets>all</PrivateAssets>
-            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-        </PackageReference>
         <PackageReference Include="OpenAC.Net.Core" Version="1.6.0" />
-        <PackageReference Include="OpenAC.Net.DFe.Core" Version="1.7.1" />
-        <PackageReference Include="System.Net.Http.Json" Version="10.0.11" />
+        <PackageReference Include="OpenAC.Net.DFe.Core" Version="1.8.2" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' or '$(TargetFrameworkIdentifier)' == '.NETStandard'">
+        <PackageReference Include="System.Net.Http.Json" Version="11.0.0" />
     </ItemGroup>    
 
     <ItemGroup>
@@ -93,7 +69,7 @@
             <PackagePath />
             <Link>nuget.png</Link>
         </None>
-        <None Include="..\..\README.md">
+        <None Include="README.md">
             <Pack>True</Pack>
             <PackagePath>/</PackagePath>
         </None>
